@@ -9,10 +9,14 @@
   h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.6em; }
   nav a { margin-right: 12px; }
   hr { margin: 40px 0; border: 0; border-top: 1px solid #d8cfc0; }
+  nav button { font: inherit; margin-right: 8px; padding: 6px 14px; border: 1px solid #b9ad98; border-radius: 6px; background: #fff; cursor: pointer; }
+  nav button[aria-pressed="true"] { background: #2b2622; color: #fff; }
+  .js section[hidden] { display: none; }
+  .js hr { display: none; }
 </style>
 </head>
 <body>
-<nav><a href="#en">English</a><a href="#tr">Türkçe</a></nav>
+<nav><button type="button" data-lang="en">English</button><button type="button" data-lang="tr">Türkçe</button></nav>
 
 <section id="en">
 <h1>Paper Express: Puzzle — Privacy Policy</h1>
@@ -79,5 +83,18 @@
 <h2>İletişim</h2>
 <p><a href="mailto:paperexpresspuzzle@gmail.com">paperexpresspuzzle@gmail.com</a></p>
 </section>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var buttons = document.querySelectorAll('nav button');
+  function show(lang) {
+    ['en', 'tr'].forEach(function (id) { document.getElementById(id).hidden = id !== lang; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    document.documentElement.lang = lang;
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.lang); }); });
+  show((navigator.language || 'en').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+})();
+</script>
 </body>
 </html>
